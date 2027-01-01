@@ -1,6 +1,7 @@
 package com.suyash.planner2027.ui
 
 import android.app.Application
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.suyash.planner2027.data.*
@@ -120,8 +121,16 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         QUOTES[(LocalDate.now().dayOfYear) % QUOTES.size]
 
     // ---- actions ----
-    fun toggleHabit(id: Int, day: Long = todayEpoch()) = viewModelScope.launch { repo.toggleHabit(id, day) }
-    fun addWeeklySession(id: Int) = viewModelScope.launch { repo.addHabitCount(id, todayEpoch()) }
+    private suspend fun refreshWidget() {
+        try { com.suyash.planner2027.widget.TodayWidget().updateAll(getApplication()) } catch (_: Throwable) {}
+    }
+
+    fun toggleHabit(id: Int, day: Long = todayEpoch()) = viewModelScope.launch {
+        repo.toggleHabit(id, day); refreshWidget()
+    }
+    fun addWeeklySession(id: Int) = viewModelScope.launch {
+        repo.addHabitCount(id, todayEpoch()); refreshWidget()
+    }
     fun addHabit(title: String, weekly: Boolean, target: Int) = viewModelScope.launch {
         repo.addHabit(Habit(title = title, weekly = weekly, weeklyTarget = target, sortOrder = 100))
     }

@@ -12,7 +12,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.suyash.planner2027.data.JournalEntry
 import com.suyash.planner2027.ui.*
 
-private val MOODS = listOf("\uD83D\uDE29", "\uD83D\uDE41", "\uD83D\uDE10", "\uD83D\uDE42", "\uD83D\uDE04")
+private val MOODS = listOf("Rough", "Low", "Okay", "Good", "Great")
 
 @Composable
 fun JournalScreen(vm: AppViewModel) {

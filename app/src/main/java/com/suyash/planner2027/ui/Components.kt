@@ -1,6 +1,7 @@
 package com.suyash.planner2027.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -16,6 +17,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -55,9 +57,9 @@ fun ProgressRing(
     centerTop: String,
     centerBottom: String = ""
 ) {
-    val p by animateFloatAsState(progress.coerceIn(0f, 1f), tween(600), label = "ring")
+    val p by animateFloatAsState(progress.coerceIn(0f, 1f), tween(700), label = "ring")
     val track = MaterialTheme.colorScheme.outlineVariant
-    val arc = MaterialTheme.colorScheme.primary
+    val arc = MaterialTheme.colorScheme.tertiary // gold: the single accent / the moment
     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(size.dp)) {
         Canvas(Modifier.size(size.dp)) {
             val s = Stroke(width = stroke.dp.toPx(), cap = StrokeCap.Round)
@@ -65,8 +67,9 @@ fun ProgressRing(
             drawArc(arc, -90f, 360f * p, false, style = s, size = Size(this.size.width, this.size.height))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(centerTop, fontSize = 22.sp, fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface)
+            Text(centerTop,
+                style = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.SemiBold,
+                    fontFeatureSettings = "tnum", color = MaterialTheme.colorScheme.onSurface))
             if (centerBottom.isNotEmpty())
                 Text(centerBottom, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -76,17 +79,26 @@ fun ProgressRing(
 @Composable
 fun StatTile(label: String, value: String, modifier: Modifier = Modifier) {
     AppCard(modifier) {
-        Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary)
+        Text(value,
+            style = MaterialTheme.typography.headlineSmall.copy(
+                fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+            color = MaterialTheme.colorScheme.onSurface)
         Spacer(Modifier.height(2.dp))
         Text(label, style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
+/** Animated integer for count-up on key figures. */
+@Composable
+fun animatedInt(target: Int): Int {
+    val v by animateIntAsState(target, tween(700), label = "count")
+    return v
+}
+
 @Composable
 fun Heatmap(days: List<Pair<Long, Float>>) {
-    val base = MaterialTheme.colorScheme.primary
+    val base = MaterialTheme.colorScheme.tertiary
     val empty = MaterialTheme.colorScheme.outlineVariant
     // 5 rows x 7 cols
     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -105,7 +117,7 @@ fun Heatmap(days: List<Pair<Long, Float>>) {
 
 @Composable
 fun MiniBars(values: List<Float>, labels: List<String> = emptyList(), height: Int = 90) {
-    val c = MaterialTheme.colorScheme.secondary
+    val c = MaterialTheme.colorScheme.tertiary
     val max = (values.maxOrNull() ?: 1f).coerceAtLeast(1f)
     Row(
         Modifier.fillMaxWidth().height(height.dp),
