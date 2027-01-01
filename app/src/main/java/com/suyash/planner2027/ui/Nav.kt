@@ -7,6 +7,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -60,6 +62,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
     Planner2027Theme(themeMode = settings.themeMode) {
         val nav = rememberNavController()
         Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
                 NavigationBar {
                     val current by nav.currentBackStackEntryAsState()
@@ -82,15 +85,17 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 }
             }
         ) { pad ->
-            NavHost(
-                navController = nav,
-                startDestination = "home",
-                modifier = Modifier.padding(pad),
-                enterTransition = { fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 22 } },
-                exitTransition = { fadeOut(tween(160)) },
-                popEnterTransition = { fadeIn(tween(220)) },
-                popExitTransition = { fadeOut(tween(160)) }
-            ) {
+            Box(Modifier.fillMaxSize().padding(pad)) {
+                DottedBackground(Modifier.matchParentSize())
+                NavHost(
+                    navController = nav,
+                    startDestination = "home",
+                    modifier = Modifier.fillMaxSize(),
+                    enterTransition = { fadeIn(tween(220)) + slideInVertically(tween(260)) { it / 22 } },
+                    exitTransition = { fadeOut(tween(160)) },
+                    popEnterTransition = { fadeIn(tween(220)) },
+                    popExitTransition = { fadeOut(tween(160)) }
+                ) {
                 composable("home") { DashboardScreen(vm, nav) }
                 composable("habits") { HabitsScreen(vm) }
                 composable("goals") { GoalsScreen(vm) }
@@ -102,6 +107,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 composable("finance") { FinanceScreen(vm) }
                 composable("journal") { JournalScreen(vm) }
                 composable("settings") { SettingsScreen(vm) }
+                }
             }
         }
     }

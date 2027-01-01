@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.TextStyle
@@ -26,16 +27,36 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun AppCard(
     modifier: Modifier = Modifier,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
         modifier = modifier,
         shape = RoundedCornerShape(20.dp),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        color = containerColor,
         tonalElevation = 1.dp,
         shadowElevation = 2.dp
     ) {
         Column(Modifier.padding(18.dp), content = content)
+    }
+}
+
+/** Subtle graph-paper dots — the engineer's-notebook world, very faint. */
+@Composable
+fun DottedBackground(modifier: Modifier = Modifier) {
+    val dot = MaterialTheme.colorScheme.outlineVariant
+    Canvas(modifier) {
+        val step = 26.dp.toPx()
+        val r = 1.3.dp.toPx()
+        var y = step / 2f
+        while (y < size.height) {
+            var x = step / 2f
+            while (x < size.width) {
+                drawCircle(dot, r, Offset(x, y))
+                x += step
+            }
+            y += step
+        }
     }
 }
 

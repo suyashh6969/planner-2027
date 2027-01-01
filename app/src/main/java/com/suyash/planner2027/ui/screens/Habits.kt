@@ -1,5 +1,7 @@
 package com.suyash.planner2027.ui.screens
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -99,7 +101,14 @@ private fun HabitRow(
     onToggle: () -> Unit,
     onDelete: () -> Unit
 ) {
-    AppCard {
+    val bg by animateColorAsState(
+        targetValue = if (checked)
+            androidx.compose.ui.graphics.lerp(
+                MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.tertiary, 0.10f)
+        else MaterialTheme.colorScheme.surfaceVariant,
+        animationSpec = tween(300), label = "rowbg"
+    )
+    AppCard(containerColor = bg) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Checkbox(checked = checked, onCheckedChange = { onToggle() })
             Spacer(Modifier.width(6.dp))
@@ -107,8 +116,10 @@ private fun HabitRow(
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyLarge)
             if (trailing != null) {
-                Text(trailing, fontWeight = FontWeight.SemiBold,
-                    color = if (trailingHit) MaterialTheme.colorScheme.primary
+                Text(trailing,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
+                    color = if (trailingHit) MaterialTheme.colorScheme.tertiary
                     else MaterialTheme.colorScheme.onSurfaceVariant)
             }
             if (editMode) {
