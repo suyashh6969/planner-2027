@@ -1,12 +1,14 @@
 package com.suyash.planner2027.widget
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -60,6 +62,7 @@ class TodayWidget : GlanceAppWidget() {
 
 @Composable
 private fun Content(d: WData) {
+    val context = LocalContext.current
     val ivory = ColorProvider(Color(0xFFE8E5DC))
     val muted = ColorProvider(Color(0xFFAEB4BF))
     val gold = ColorProvider(Color(0xFFC6A56B))
@@ -68,7 +71,7 @@ private fun Content(d: WData) {
             .background(ColorProvider(Color(0xFF172554)))
             .cornerRadius(16.dp)
             .padding(16.dp)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(Intent(context, MainActivity::class.java))),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text("Today", style = TextStyle(color = muted, fontSize = 12.sp, fontWeight = FontWeight.Medium))
