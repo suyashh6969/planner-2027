@@ -2,7 +2,6 @@ package com.suyash.planner2027.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.item
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
@@ -52,6 +51,7 @@ fun AcademicsScreen(vm: AppViewModel) {
             }
             items(inSem, key = { it.id }) { s ->
                 AppCard {
+                    val o = overall(s)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(s.name, style = MaterialTheme.typography.titleMedium,
@@ -60,7 +60,6 @@ fun AcademicsScreen(vm: AppViewModel) {
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        val o = overall(s)
                         Column(horizontalAlignment = Alignment.End) {
                             Text("$o%", fontWeight = FontWeight.Bold,
                                 color = if (o >= 80) MaterialTheme.colorScheme.primary
