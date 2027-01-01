@@ -129,6 +129,7 @@ fun DashboardScreen(vm: AppViewModel, nav: NavController) {
     }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun FlowRowChips(items: List<String>) {
     androidx.compose.foundation.layout.FlowRow(
@@ -137,6 +138,7 @@ private fun FlowRowChips(items: List<String>) {
     ) { items.forEach { Chip(it) } }
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun FlowRowButtons(items: List<Pair<String, String>>, onClick: (String) -> Unit) {
     androidx.compose.foundation.layout.FlowRow(

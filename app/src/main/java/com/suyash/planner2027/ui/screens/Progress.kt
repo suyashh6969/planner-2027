@@ -11,6 +11,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.suyash.planner2027.ui.*
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun ProgressScreen(vm: AppViewModel) {
     val stats by vm.stats.collectAsStateWithLifecycle()
