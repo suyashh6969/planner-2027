@@ -25,6 +25,7 @@ fun MoreScreen(nav: NavController) {
         MoreItem("Technical skills", "skills", Icons.Outlined.Code),
         MoreItem("Finance", "finance", Icons.Outlined.Savings),
         MoreItem("Journal", "journal", Icons.Outlined.Book),
+        MoreItem("Focus", "focus", Icons.Outlined.Block),
         MoreItem("Settings", "settings", Icons.Outlined.Settings)
     )
     LazyColumn(

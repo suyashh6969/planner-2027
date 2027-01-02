@@ -106,6 +106,7 @@ fun AppRoot(vm: AppViewModel = viewModel()) {
                 composable("skills") { SkillsScreen(vm) }
                 composable("finance") { FinanceScreen(vm) }
                 composable("journal") { JournalScreen(vm) }
+                composable("focus") { FocusScreen(vm) }
                 composable("settings") { SettingsScreen(vm) }
                 }
             }

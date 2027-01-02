@@ -165,6 +165,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun updateSkill(s: Skill) = viewModelScope.launch { repo.updateSkill(s) }
 
+    fun setLimitsOn(v: Boolean) = viewModelScope.launch { repo.settings.setLimitsOn(v) }
+    fun setTotalCap(v: Int) = viewModelScope.launch { repo.settings.setTotalCap(v) }
+    fun setAppLimit(pkg: String, minutes: Int) = viewModelScope.launch {
+        val cur = settings.value.appLimits.filterNot { it.startsWith("$pkg=") }.toSet()
+        repo.settings.setAppLimits(if (minutes > 0) cur + "$pkg=$minutes" else cur)
+    }
+
     fun setTheme(v: Int) = viewModelScope.launch { repo.settings.setTheme(v) }
     fun setReminders(v: Boolean) = viewModelScope.launch { repo.settings.setReminders(v) }
     fun setReminderHour(v: Int) = viewModelScope.launch { repo.settings.setReminderHour(v) }
